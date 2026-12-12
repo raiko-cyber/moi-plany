@@ -14,3 +14,14 @@
 .rm-days button { border: 1px solid var(--glass-line); background: var(--soft); border-radius: 12px; min-height: 38px; font-size: 13px; font-weight: 600; padding: 0; }
 .rm-days button.on { background: var(--accent); color: #fff; border-color: transparent; }
 .rm-steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+
+/* плашка на главной */
+.rm-ban { display: flex; align-items: center; gap: 10px; margin: 12px 0 10px; padding: 6px 6px 6px 10px; border-radius: 20px; background: var(--glass-strong); border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.rm-bic { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; }
+.rm-bic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rm-btx { flex: 1; line-height: 1.25; }
+.rm-btx b { display: block; font-size: 14px; }
+.rm-btx small { font-size: 12px; color: var(--mute); }
+.rm-ban .btn { flex: none; min-height: 38px; padding: 6px 14px; font-size: 14px; background: var(--accent); color: #fff; }
+.rm-bx { flex: none; width: 32px; height: 38px; border: 0; background: none; color: var(--mute); font-size: 20px; padding: 0; }
+.toast { border-radius: 22px; }

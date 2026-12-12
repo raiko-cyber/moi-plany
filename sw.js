@@ -1,6 +1,6 @@
 // sw.js — быстрый запуск и офлайн: сначала сразу из кэша, а свежая версия тихо скачивается в фоне.
-// Поэтому изменения на сайте видны со второго открытия. На localhost всегда берётся свежий файл.
-const CACHE = 'moi-plany-v8-4';
+// Если поменять номер в CACHE, открытое приложение само обновится до новой версии. На localhost всегда берётся свежий файл.
+const CACHE = 'moi-plany-v8-5';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './css/base.css', './css/header.css', './css/home.css', './css/calendar.css', './css/water.css',
@@ -18,7 +18,7 @@ const LOCAL = ['localhost', '127.0.0.1'].includes(self.location.hostname);
 // один не скачавшийся файл не должен ломать установку целиком
 const isPic = f => /\.(jpg|png)$/.test(f);
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FILES.filter(f => !isPic(f)).map(f => c.add(f)))));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FILES.filter(f => !isPic(f)).map(f => c.add(new Request(f, { cache: 'no-cache' }))))));
   self.skipWaiting();
 });
 

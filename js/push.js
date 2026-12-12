@@ -13,7 +13,7 @@ window.Push = (() => {
     mood: { on: true, t: '21:00' },
     tasks: { on: true, t: '09:00' }
   };
-  const conf = () => { const s = Store.get('remind', {}), o = { on: !!s.on }; for (const k of ['water', 'study', 'sport', 'mood', 'tasks']) o[k] = { ...DEF[k], ...(s[k] || {}) }; return o; };
+  const conf = () => { const s = Store.get('remind', {}), o = { on: !!s.on, hide: !!s.hide }; for (const k of ['water', 'study', 'sport', 'mood', 'tasks']) o[k] = { ...DEF[k], ...(s[k] || {}) }; return o; };
   const isOn = () => conf().on && 'Notification' in window && Notification.permission === 'granted';
 
   const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -90,10 +90,17 @@ window.Push = (() => {
   }
 
   async function enable() {
+    // если браузер спрятал вопрос в адресную строку — подскажем, где его искать
+    const tip = setTimeout(() => U.toast('Нажми «Разрешить» — вопрос вверху экрана или значок у адреса сайта'), 2500);
     const perm = await Notification.requestPermission();
+    clearTimeout(tip);
     if (perm !== 'granted') throw new Error('denied');
     Store.set('remind', { ...conf(), on: true });
     try { await send(); } catch (e) { Store.set('remind', { ...conf(), on: false }); throw e; }
+  }
+  async function test() {
+    const s = await send();
+    return Cloud.rpc('mp_push_test', { p_endpoint: s.endpoint, p_auth: b64(s.getKey('auth')) });
   }
   async function disable() {
     Store.set('remind', { ...conf(), on: false });
@@ -146,30 +153,36 @@ window.Push = (() => {
       btn.disabled = true; btn.textContent = 'Сохраняю…';
       try {
         if (was && isOn()) await send(); else await enable();
-        U.closeSheet(); U.toast(was ? 'Расписание сохранено' : 'Напоминания включены');
+        U.closeSheet(); U.toast(was ? 'Расписание сохранено' : 'Готово! Сейчас придёт пробное уведомление');
+        if (!was) test().catch(() => {});
       } catch (e) {
         btn.disabled = false; btn.textContent = was ? 'Сохранить' : 'Включить';
-        U.toast(e.message === 'denied' ? 'Нужно разрешить уведомления' : 'Не получилось — проверь интернет');
+        const brave = !!navigator.brave;
+        if (e.message === 'denied') U.toast('Уведомления не разрешены. Нажми на значок слева от адреса сайта → Уведомления → Разрешить');
+        else if (e.name === 'AbortError') U.toast(brave ? 'Brave блокирует: Настройки → Конфиденциальность → «Использовать сервисы Google для push-сообщений»' : 'Браузер не смог подключиться к уведомлениям — попробуй ещё раз');
+        else U.toast('Не получилось — проверь интернет');
       }
       App.render();
     });
     if ($('rmOff')) $('rmOff').addEventListener('click', async () => { U.closeSheet(); try { await disable(); } catch (e) {} U.toast('Напоминания выключены'); App.render(); });
     if ($('rmTest')) $('rmTest').addEventListener('click', async () => {
       try {
-        const s = await send();
-        const r = await Cloud.rpc('mp_push_test', { p_endpoint: s.endpoint, p_auth: b64(s.getKey('auth')) });
+        const r = await test();
         U.toast(r === 'wait' ? 'Подожди 20 секунд и попробуй снова' : 'Сейчас придёт пробное уведомление');
       } catch (e) { U.toast('Не получилось — проверь интернет'); }
     });
   }
 
   function render() {
+    $('rmBan').hidden = isOn() || Store.inClaude() || !!Store.get('remind', {}).hide;
     $('bellBtn').classList.toggle('on', isOn());
     $('bellBtn').setAttribute('aria-label', isOn() ? 'Напоминания включены' : 'Включить напоминания');
   }
 
   function init() {
     $('bellBtn').addEventListener('click', open);
+    $('rmBanGo').addEventListener('click', open);
+    $('rmBanX').addEventListener('click', () => { Store.set('remind', { ...conf(), hide: true }); U.toast('Напоминания всегда можно включить колокольчиком наверху'); });
     Store.onChange(soon);
     soon();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) soon(); });

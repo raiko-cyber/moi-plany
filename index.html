@@ -94,6 +94,13 @@
     <p class="h-label"><i></i>Слова дня</p>
     <h1 class="h-quote" id="qText"></h1>
    </div>
+   <!-- видна, пока напоминания не включены (js/push.js) -->
+   <div class="rm-ban" id="rmBan" hidden>
+    <span class="rm-bic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg></span>
+    <span class="rm-btx"><b>Напоминания</b><small>вода, уроки, спорт</small></span>
+    <button type="button" class="btn" id="rmBanGo">Включить</button>
+    <button type="button" class="rm-bx" id="rmBanX" aria-label="Скрыть">×</button>
+   </div>
    <div class="fr-strip" id="frStrip">
     <div class="fr-head"><b>Друзья</b><span id="frNow"></span><button type="button" class="pill" data-go="friends">Все</button></div>
     <div class="fr-row" id="frRow"></div>

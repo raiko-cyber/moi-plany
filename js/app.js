@@ -61,6 +61,12 @@ window.App = (() => {
     // офлайн-режим для версии на GitHub Pages
     if ('serviceWorker' in navigator && !Store.inClaude() && location.protocol.startsWith('http')) {
       const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+      // вышла новая версия — обновляемся сами (если не открыто окно с формой)
+      let had = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (had && !$('sheet').classList.contains('on') && $('reg').hidden) location.reload();
+        had = true;
+      });
       if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg);  // не мешаем первой загрузке
     }
 
