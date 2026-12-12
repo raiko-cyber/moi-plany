@@ -1,5 +1,6 @@
-// sw.js — офлайн-режим для версии на GitHub Pages: сначала сеть, без сети — из кэша
-const CACHE = 'moi-plany-v8-1';
+// sw.js — быстрый запуск и офлайн: сначала сразу из кэша, а свежая версия тихо скачивается в фоне.
+// Поэтому изменения на сайте видны со второго открытия. На localhost всегда берётся свежий файл.
+const CACHE = 'moi-plany-v8-2';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './css/base.css', './css/header.css', './css/home.css', './css/calendar.css', './css/water.css',
@@ -11,21 +12,32 @@ const FILES = [
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'
 ];
 
+const LOCAL = ['localhost', '127.0.0.1'].includes(self.location.hostname);
+
+// один не скачавшийся файл не должен ломать установку целиком
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FILES.map(f => c.add(f)))));
   self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
-  self.clients.claim();
+  // чужие кэши на этом же адресе (другие сайты) не трогаем
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('moi-plany') && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;  // сервер друзей — всегда напрямую
-  e.respondWith(
-    fetch(e.request)
-      .then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; })
-      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
-  );
+  const req = e.request;
+  if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) return;  // сервер друзей — всегда напрямую
+  const page = req.mode === 'navigate';
+  const saved = () => caches.open(CACHE).then(c => c.match(page ? './index.html' : req, { ignoreSearch: true }));
+  const fresh = fetch(page ? req.url : req, { cache: 'no-cache' }).then(async r => {
+    if (r.ok) { const c = await caches.open(CACHE); await c.put(page ? './index.html' : req, r.clone()); }
+    return r;
+  });
+  e.waitUntil(fresh.catch(() => {}));
+  e.respondWith(LOCAL
+    ? fresh.catch(async () => (await saved()) || Response.error())
+    : saved().then(r => r || fresh));
 });

@@ -56,7 +56,8 @@ window.App = (() => {
 
     // офлайн-режим для версии на GitHub Pages
     if ('serviceWorker' in navigator && !Store.inClaude() && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+      if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg);  // не мешаем первой загрузке
     }
 
     // в полночь всё переключается на новый день
