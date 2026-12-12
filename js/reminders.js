@@ -43,6 +43,7 @@ window.Rem = (() => {
   }
 
   async function add(t) {
+    if (Push.isOn()) { U.toast('Напомню за 10 минут'); return 'push'; }   // уведомление придёт само (push.js)
     if (!Store.inClaude()) return ics(t);
     if (!mcp) { U.toast('Google Календарь сейчас недоступен'); return ''; }
     const [s, e] = times(t);
@@ -62,11 +63,11 @@ window.Rem = (() => {
   }
 
   function remove(id) {
-    if (!mcp || !id || id === '?' || id === 'ics') return;
+    if (!mcp || !id || id === '?' || id === 'ics' || id === 'push') return;
     mcp.callTool(CAL, 'delete_event', { eventId: id, notificationLevel: 'NONE' }).catch(() => {});
   }
 
-  const hint = () => Store.inClaude()
+  const hint = () => Push.isOn() ? 'Пришлю уведомление за 10 минут' : Store.inClaude()
     ? 'Добавлю в Google Календарь, уведомление за 10 минут'
     : 'Скачается файл календаря — нажми «Добавить», уведомление за 10 минут';
 

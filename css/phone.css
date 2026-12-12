@@ -1,0 +1,113 @@
+/* phone.css — компактный вид для телефона: всё чуть меньше, чтобы помещалось на экран */
+@media (max-width: 600px) {
+  main { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  h2 { font-size: 17px; margin: 14px 4px 8px; }
+  .card { padding: 12px; margin-bottom: 10px; border-radius: 20px; }
+  .btn, .ghost { min-height: 42px; padding: 8px 16px; font-size: 15px; }
+
+  /* верх */
+  .top { margin-top: calc(6px + env(safe-area-inset-top, 0px)); margin-bottom: 6px; padding: 5px; gap: 6px; }
+  .top .avatar { width: 38px; height: 38px; font-size: 16px; }
+  .top .circ { width: 38px; height: 38px; }
+  .top .circ svg { width: 19px; height: 19px; }
+  .circ.claude .orb { width: 21px; height: 21px; }
+  .hearth { width: 69px; height: 36px; }
+  .hello small { font-size: 11px; }
+  .hello b { font-size: 14px; gap: 4px; }
+  .hello .lv { font-size: 10px; padding: 1px 6px; }
+  .vhead { margin: 4px 2px 10px; gap: 10px; }
+  .vhead h1 { font-size: 23px; }
+  .vhead p { font-size: 13px; margin-top: 1px; }
+  .back, .nb { width: 38px; height: 38px; font-size: 19px; }
+
+  /* главная */
+  .h-date { margin: 2px 0 12px; font-size: 14px; }
+  .h-quote { font-size: clamp(23px, 6.6vw, 28px); }
+  #fireCv { width: 96px; height: 116px; }
+  .st-top b { font-size: 40px; }
+  .st-info { gap: 4px; }
+  .fr-ring { width: 50px; height: 50px; }
+  .fr-it { width: 62px; }
+  .fr-it .fa { width: 43px !important; height: 43px !important; }
+
+  /* календарь */
+  .month { padding: 10px; }
+  .mhead { margin-bottom: 6px; }
+  .day { aspect-ratio: auto; width: 38px; height: 38px; justify-self: center; font-size: 14px; gap: 1px; }
+  .dayhead { margin: 12px 4px 8px; }
+  .quick { padding: 4px; margin-bottom: 10px; }
+  .quick .btn { width: 40px; min-height: 40px; font-size: 21px; }
+  .quick .inp { min-height: 40px; padding: 8px 12px; }
+
+  /* вода */
+  .wcard { padding: 12px 14px; gap: 16px; justify-content: center; }
+  .wcard .bottle { width: 126px; }
+  .wamt { font-size: 52px; }
+  .wl { font-size: 15px; }
+  .gpill { margin-top: 4px; padding: 6px 12px; font-size: 14px; }
+  .wbtns { gap: 8px; }
+  .wb { padding: 9px 4px 8px; border-radius: 18px; gap: 0; }
+  .wb svg { width: 27px; height: 27px; margin-bottom: 2px; }
+  .wb b { font-size: 15px; }
+  .wb small { font-size: 12px; }
+  .wweek { height: 96px; gap: 6px; }
+
+  /* настроение */
+  .mcard .mhead b { font-size: 17px; }
+  .mchip { padding: 7px 2px 6px; border-radius: 14px; gap: 3px; font-size: 11px; }
+  .mchip svg { max-width: 26px; }
+  .hjar { width: 190px; margin-top: 4px; }
+  .lg { font-size: 12px; }
+
+  /* время */
+  .ttotal { padding: 12px; }
+  .ttotal b { font-size: 40px; }
+  .tsplit { margin: 8px 0 2px; }
+  .tnow { margin-top: 4px; font-size: 14px; }
+  .subjs { gap: 10px; }
+  .subj { padding: 10px; gap: 5px; border-radius: 20px; }
+  .subj .pill { min-height: 40px; }
+  .subj .dn { width: 88px !important; height: 88px !important; }
+  .subj .dn svg { width: 100%; height: 100%; }
+  .subj .dc b { font-size: 16px; }
+  .subj .chip-ic { width: 26px; height: 26px; }
+
+  /* статистика */
+  .seg button { min-height: 36px; font-size: 14px; }
+  .fig { padding: 10px 12px; gap: 4px; border-radius: 18px; }
+  .fig b { font-size: 20px; }
+  .lc svg { height: 150px; }
+  .dwrap { gap: 12px; }
+  .dwrap .dn { width: 124px !important; height: 124px !important; }
+  .dwrap .dn svg { width: 100%; height: 100%; }
+  .dwrap .dc b { font-size: 16px; }
+  .sleg { min-width: 140px; }
+  .ring .dn { width: 68px !important; height: 68px !important; }
+  .ring .dn > svg { width: 100%; height: 100%; }
+  .bars { height: 110px; }
+
+  /* кабинеты */
+  .rm-pic { aspect-ratio: 360 / 215; }
+  .rm-cap { padding: 10px 14px 12px; }
+  .rm-cap h2 { font-size: 18px; }
+  .rm-cap p { font-size: 13px; }
+  .rm-stage { padding: 0; }
+  .rm-ctrl { padding: 12px; gap: 8px; margin-top: 10px; }
+  .rm-time b { font-size: 34px; }
+
+  /* профиль */
+  .avas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .pf-ava { transform: scale(.82); margin: -11px 0; }
+  .bdg { padding: 10px; border-radius: 18px; }
+  .bdg-ic, .bdg-ic .chip-ic { width: 36px; height: 36px; }
+  .bdg-ic .chip-ic svg { width: 18px; height: 18px; }
+
+  /* регистрация */
+  .reg-card { padding: 18px 18px 14px; }
+  .reg-logo { margin-bottom: 12px; width: 40px; height: 40px; }
+  .reg-card h1 { font-size: 22px; }
+  .reg-sub { margin: 6px 0 14px; font-size: 14px; }
+  .reg-hint { margin-bottom: 10px; }
+  .reg-in { height: 46px; margin-bottom: 14px; }
+}
+@media (max-width: 379px) { .hello .lv { display: none; } }

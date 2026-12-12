@@ -1,10 +1,10 @@
 // sw.js — быстрый запуск и офлайн: сначала сразу из кэша, а свежая версия тихо скачивается в фоне.
 // Поэтому изменения на сайте видны со второго открытия. На localhost всегда берётся свежий файл.
-const CACHE = 'moi-plany-v8-3';
+const CACHE = 'moi-plany-v8-4';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './css/base.css', './css/header.css', './css/home.css', './css/calendar.css', './css/water.css',
-  './css/mood.css', './css/timer.css', './css/stats.css', './css/profile.css', './css/friends.css', './css/register.css', './css/rooms.css', './css/nav.css', './css/desktop.css',
+  './css/mood.css', './css/timer.css', './css/stats.css', './css/profile.css', './css/friends.css', './css/register.css', './css/rooms.css', './css/nav.css', './css/desktop.css', './css/phone.css', './css/push.css', './js/push.js',
   './js/theme.js', './js/config.js', './js/utils.js', './js/cloud.js', './js/register.js', './js/friends.js', './js/avatars.js', './js/scenes.js', './js/ambience.js', './js/rooms.js', './js/storage.js', './js/quotes.js', './js/reminders.js', './js/header.js',
   './js/calendar.js', './js/water.js', './js/mood.js', './js/timer.js', './js/stats.js', './js/streak.js', './js/level.js', './js/home.js', './js/profile.js', './js/nav.js', './js/app.js',
   './img/forest.jpg', './img/mountains.jpg', './img/aurora.jpg',
@@ -46,4 +46,24 @@ self.addEventListener('fetch', e => {
   e.respondWith(LOCAL
     ? fresh.catch(async () => (await saved()) || Response.error())
     : saved().then(r => r || fresh));
+});
+
+// напоминания: пришёл push — показываем уведомление
+const VIEW = { water: 'water', study: 'time', sport: 'time', mood: 'mood', tasks: 'cal', task: 'cal' };
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data.json(); } catch (err) {}
+  e.waitUntil(self.registration.showNotification(d.title || 'Мои планы', {
+    body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', lang: 'ru',
+    tag: d.kind === 'task' ? 'task-' + d.title : d.kind || 'mp', renotify: true, data: { go: VIEW[d.kind] || 'home' }
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const go = (e.notification.data && e.notification.data.go) || 'home';
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(list => {
+    const c = list.find(x => x.url.startsWith(self.registration.scope));
+    if (c) { c.postMessage({ go }); return c.focus(); }
+    return self.clients.openWindow('./#' + go);
+  }));
 });

@@ -17,7 +17,7 @@ window.App = (() => {
 
   function render() {
     Rooms.apply();   // тема = выбранный кабинет
-    Header.render();
+    Header.render(); Push.render();
     Profile.applyBg();
     views[view].render();
   }
@@ -25,7 +25,7 @@ window.App = (() => {
   function start() {
     U.initUI();
     Nav.init();
-    Header.init(); Cal.init(); Water.init(); Mood.init(); Timer.init(); Stats.init(); Home.init(); Profile.init(); Register.init(); Friends.init(); Rooms.init();
+    Header.init(); Cal.init(); Water.init(); Mood.init(); Timer.init(); Stats.init(); Home.init(); Profile.init(); Register.init(); Friends.init(); Rooms.init(); Push.init();
     Nav.set(view, true);
 
     // переход по плиткам, кнопкам панели и «‹ назад»
@@ -40,6 +40,10 @@ window.App = (() => {
       const t = e.target;
       if ((e.key === 'Enter' || e.key === ' ') && t.classList && t.classList.contains('tile')) { e.preventDefault(); go(t.dataset.go); }
     });
+
+    // открыли по уведомлению: ./#water, ./#time …
+    const h = location.hash.slice(1);
+    if (views[h]) { history.replaceState(null, '', location.pathname); setTimeout(() => go(h)); }
 
     Store.onChange(k => { render(); if (k === 'timer') Friends.soon(); });  // таймер — сразу сообщаем друзьям
     render();

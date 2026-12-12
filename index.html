@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="css/register.css">
 <link rel="stylesheet" href="css/rooms.css">
 <link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/push.css">
+<link rel="stylesheet" href="css/phone.css">
 <link rel="stylesheet" href="css/desktop.css">
 <script src="js/theme.js"></script>
 </head>
@@ -38,6 +40,7 @@
  <header class="top">
   <button type="button" class="avatar" id="accBtn" aria-label="Аккаунт"><img id="accImg" alt="" hidden><span id="accIni">?</span></button>
   <div class="hello"><small id="helloSm">Привет</small><b><span id="helloName">Аккаунт</span> <i class="lv" id="helloLv">ур. 1</i></b></div>
+  <button type="button" class="circ bell" id="bellBtn" aria-label="Напоминания"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg></button>
   <button type="button" class="circ claude" id="claudeBtn" aria-label="Спросить Claude"><span class="orb"></span></button>
   <!-- Переключатель темы «Камин»: огонь горит — светлая тема, погас — тёмная -->
   <button type="button" class="hearth no-anim" id="themeBtn" role="switch" aria-checked="true" aria-label="Светлая тема">
@@ -263,6 +266,7 @@
 <script src="js/scenes.js"></script>
 <script src="js/ambience.js"></script>
 <script src="js/rooms.js"></script>
+<script src="js/push.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/app.js"></script>
 </body>

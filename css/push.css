@@ -1,0 +1,16 @@
+/* push.css — колокольчик и окно «Напоминания» */
+.bell { position: relative; }
+.bell::after { content: ""; position: absolute; right: 1px; top: 1px; width: 10px; height: 10px; border-radius: 50%; background: var(--mute); border: 2px solid var(--glass-strong); }
+.bell.on::after { background: var(--good); }
+.rm-row { padding: 12px 0; border-top: 1px solid var(--line); }
+.rm-h { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.rm-h b { flex: 1; }
+.rm-sw { width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
+.rm-x { display: grid; gap: 8px; margin-top: 8px; }
+.rm-row:has(.rm-sw:not(:checked)) .rm-x { display: none; }
+.rm-in { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--mute); }
+.rm-in .inp { width: auto; min-height: 40px; padding: 6px 10px; color: var(--ink); }
+.rm-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.rm-days button { border: 1px solid var(--glass-line); background: var(--soft); border-radius: 12px; min-height: 38px; font-size: 13px; font-weight: 600; padding: 0; }
+.rm-days button.on { background: var(--accent); color: #fff; border-color: transparent; }
+.rm-steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
