@@ -1,6 +1,6 @@
 // sw.js — быстрый запуск и офлайн: сначала сразу из кэша, а свежая версия тихо скачивается в фоне.
 // Поэтому изменения на сайте видны со второго открытия. На localhost всегда берётся свежий файл.
-const CACHE = 'moi-plany-v8-2';
+const CACHE = 'moi-plany-v8-3';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './css/base.css', './css/header.css', './css/home.css', './css/calendar.css', './css/water.css',
@@ -14,9 +14,11 @@ const FILES = [
 
 const LOCAL = ['localhost', '127.0.0.1'].includes(self.location.hostname);
 
+// сначала сохраняем само приложение (без картинок) — так оно быстрее готово к мгновенному запуску;
 // один не скачавшийся файл не должен ломать установку целиком
+const isPic = f => /\.(jpg|png)$/.test(f);
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FILES.map(f => c.add(f)))));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FILES.filter(f => !isPic(f)).map(f => c.add(f)))));
   self.skipWaiting();
 });
 
@@ -25,6 +27,10 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => k.startsWith('moi-plany') && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
+  // картинки — потом, по одной, чтобы не забивать медленный интернет
+  caches.open(CACHE).then(async c => {
+    for (const f of FILES.filter(isPic)) { try { if (!(await c.match(f))) await c.add(f); } catch (err) {} }
+  });
 });
 
 self.addEventListener('fetch', e => {
