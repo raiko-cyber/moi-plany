@@ -1,0 +1,46 @@
+/* profile.css — профиль: фото с кольцом опыта, значок уровня, статистика, достижения, выбор фото для главной */
+
+.pf-head { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 20px 16px 18px; }
+.pf-ava { position: relative; width: 124px; height: 124px; }
+.pf-ava .dn { position: absolute; inset: 0; }
+.pf-img { position: absolute; inset: 11px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg, #f7c59f, #e08a5a); color: #fff; font-size: 42px; font-weight: 700; }
+.pf-img img { width: 100%; height: 100%; object-fit: cover; }
+.hex { position: absolute; right: -6px; bottom: -4px; width: 46px; height: 50px; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .25)); }
+.hex text { font: 700 24px Onest, sans-serif; fill: #fff; }
+.pf-name { font-size: 26px; margin-top: 8px; }
+.pf-title { margin: 0; color: var(--accent); font-weight: 700; }
+.pf-xp { width: 100%; display: grid; gap: 6px; margin: 6px 0 8px; }
+.pf-xp span { font-size: 13px; color: var(--mute); }
+
+.pf-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 620px) { .pf-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pf-st { border-radius: 22px; padding: 12px 14px; display: grid; gap: 4px; }
+.pf-st b { font-size: 26px; letter-spacing: -.03em; line-height: 1.1; margin-top: 4px; }
+.pf-st span { font-size: 13px; color: var(--mute); }
+
+.badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 620px) { .badges { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.bdg { border-radius: 22px; padding: 12px; display: grid; gap: 4px; align-content: start; }
+.bdg-ic { position: relative; width: 44px; height: 44px; margin-bottom: 4px; }
+.bdg-ic .chip-ic { width: 44px; height: 44px; border-radius: 14px; }
+.bdg-ic .chip-ic svg { width: 22px; height: 22px; }
+.bdg:not(.ok) .chip-ic { background: var(--soft); color: var(--mute); }
+.bdg .lock { position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--btn); color: var(--btnInk); }
+.bdg .lock svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.bdg b { font-size: 15px; }
+.bdg > span { font-size: 12px; color: var(--mute); }
+.bdg .prog { margin-top: 6px; height: 5px; }
+.bdg small { font-size: 11px; color: var(--mute); }
+.bdg.ok { box-shadow: var(--glass-shadow), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); }
+
+.bgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.bgc { position: relative; border: 2px solid transparent; padding: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 15; background: var(--soft); cursor: pointer; display: block; }
+.bgc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bgc span:not(.plus) { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 6px; font-size: 11px; font-weight: 600; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .65)); text-align: center; }
+.bgc .plus { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; color: var(--mute); }
+.bgc.on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+
+.xr { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.xr:first-child { border-top: 0; }
+.xr b { color: var(--accent); }
+.xr small { color: var(--mute); min-width: 56px; text-align: end; }

@@ -1,0 +1,55 @@
+/* mood.css — настроение: тёмная витрина, чипы-смайлики, стеклянная банка с сердечками, записи */
+
+.mcard { --sc: var(--c-mood); padding: 14px 12px 16px; }
+.mcard > :not(.spk) { position: relative; z-index: 1; }
+.mcard .mhead b { color: #fff; font-size: 19px; }
+.show .nb { background: rgba(255, 255, 255, .08); color: #fff; border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+
+/* чипы настроения (активный — залит своим цветом и светится) */
+.mchips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 4px 0 10px; }
+.mchip {
+  border-radius: 18px; padding: 10px 2px 8px;
+  display: grid; justify-items: center; gap: 5px;
+  font-size: 12px; font-weight: 600; color: #f6f2fa;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+.mchip svg { width: 100%; max-width: 34px; height: auto; transition: transform .15s; }
+.mchip:active svg { transform: scale(1.15) rotate(-6deg); }
+.mchip.on {
+  background: color-mix(in srgb, var(--mc) 45%, rgba(255, 255, 255, .06));
+  border-color: color-mix(in srgb, var(--mc) 80%, #fff);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--mc) 50%, transparent), inset 0 0 12px rgba(255, 255, 255, .18);
+}
+.show .inp { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); color: #fff; }
+.show .inp::placeholder { color: rgba(240, 234, 248, .55); }
+.show .inp:focus { border-color: var(--sc); }
+
+/* банка */
+.hjar { display: block; width: min(100%, 300px); height: auto; margin: 8px auto 0; overflow: visible; }
+.hjar .jlabel { fill: rgba(255, 234, 243, .9); stroke: rgba(255, 255, 255, .8); stroke-width: 1.5; }
+.hjar .lb1 { font: 700 18px Onest, sans-serif; fill: #6b2142; }
+.hjar .lb2 { font: 600 13px Onest, sans-serif; fill: #9a3c64; }
+.hjar .jstar { fill: #ffb3cf; animation: twinkle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.hjar .jstar:nth-of-type(2n) { animation-delay: -1.1s; }
+.hjar .jmotion path { stroke: #ff9cc2; stroke-width: 3; stroke-linecap: round; fill: none; opacity: .8; }
+
+.mleg { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; margin-top: 8px; }
+.lg { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+.show .lg { color: rgba(246, 242, 250, .88); }
+.lg i { width: 9px; height: 9px; border-radius: 50%; }
+
+/* записи */
+.mlog { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mlog li:not(.empty) {
+  display: flex; align-items: center; gap: 12px; border-radius: 20px; padding: 10px 6px 10px 12px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
+}
+.mlog li > div { flex: 1; }
+.mlog b { display: block; font-weight: 600; }
+.mlog small { color: var(--mute); }
+.mlog p { margin: 3px 0 0; }
+.x { flex: none; width: 40px; height: 40px; border: 0; background: none; color: var(--mute); font-size: 22px; border-radius: 12px; }

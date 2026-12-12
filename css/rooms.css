@@ -1,0 +1,107 @@
+/* rooms.css — «Кабинеты»: цвета каждой темы, сцена с местами, карточки кабинетов, анимации, выбор аватарки */
+
+/* ---------- темы: выбранный кабинет перекрашивает фон и акцент ---------- */
+:root[data-room="library"] {
+  --room-1: #efe2cb; --room-2: #d8bf98; --room-3: #8a6142;
+  --light: #fff1d2; --lamp: #e9c46a; --sofa: #6e4a33; --plant: #5f8a68;
+  --accent: #2f8a62;
+}
+:root.night[data-room="library"] {
+  --room-1: #1f1812; --room-2: #130e0a; --room-3: #0a0705;
+  --light: #263a33; --lamp: #c98a2e; --sofa: #3b2617; --plant: #1f4a35;
+  --accent: #4fb98a;
+}
+:root[data-room="lab"] {
+  --room-1: #eef6f7; --room-2: #d3e6ea; --room-3: #93b7c0;
+  --light: #ffffff; --lamp: #9be3e0; --sofa: #7aa0c8; --plant: #c3b2f3;
+  --accent: #14a39d;
+}
+:root.night[data-room="lab"] {
+  --room-1: #0f1a20; --room-2: #0a1216; --room-3: #05090c;
+  --light: #1d3c4a; --lamp: #138a8a; --sofa: #23385a; --plant: #4b2f7a;
+  --accent: #3fd6cf;
+}
+:root[data-room="cafe"] {
+  --room-1: #f8ebe5; --room-2: #eed4c8; --room-3: #bc8e7a;
+  --light: #fff4ee; --lamp: #f5c08a; --sofa: #e59bb0; --plant: #a9bd97;
+  --accent: #e0607e;
+}
+:root.night[data-room="cafe"] {
+  --room-1: #23161b; --room-2: #170e12; --room-3: #0c0709;
+  --light: #3a2430; --lamp: #b8642c; --sofa: #6a2b44; --plant: #26382a;
+  --accent: #f07a98;
+}
+/* дом — исходные тёплые цвета из base.css */
+
+/* ---------- сцена ---------- */
+.rm-stage { padding: 0; overflow: hidden; }
+.rm-pic { position: relative; aspect-ratio: 360 / 260; overflow: hidden; border-radius: var(--r) var(--r) 0 0; }
+.rm-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rm-badge { position: absolute; left: 12px; top: 12px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(20, 14, 10, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .2); }
+.rm-more { position: absolute; right: 12px; top: 12px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); }
+.rm-cap { display: flex; align-items: center; gap: 12px; padding: 14px 16px 16px; }
+.rm-cap > div { flex: 1; }
+.rm-cap h2 { margin: 0; font-size: 22px; }
+.rm-cap p { margin: 2px 0 0; color: var(--mute); font-size: 14px; }
+
+/* места за столом */
+.rm-seats { position: absolute; inset: 0; pointer-events: none; }
+.seat { position: absolute; width: 9.6%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, .35); }
+.seat.on { border: 0; display: grid; justify-items: center; animation: seatIn .5s cubic-bezier(.3, 1.5, .5, 1) both; }
+.seat .sa { width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--accent); box-shadow: 0 0 0 2px #fff, 0 0 14px 4px color-mix(in srgb, var(--accent) 60%, transparent); }
+.seat.me .sa { box-shadow: 0 0 0 2px #fff, 0 0 16px 6px rgba(255, 214, 120, .75); }
+.seat .sa img { width: 100%; height: 100%; object-fit: cover; }
+.seat .sa i { font-style: normal; font-weight: 700; color: #fff; font-size: 14px; }
+.seat b { position: absolute; top: 100%; margin-top: 3px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; white-space: nowrap; color: #fff; background: rgba(20, 14, 10, .55); }
+@keyframes seatIn { from { transform: translate(-50%, -30%) scale(.4); opacity: 0; } }
+
+/* таймер и звук */
+.rm-ctrl { display: grid; gap: 10px; padding: 16px; border-radius: var(--r); margin-top: 12px; }
+.rm-time { display: grid; justify-items: center; }
+.rm-time small { color: var(--mute); font-size: 13px; font-weight: 600; }
+.rm-time b { font-size: 44px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.rm-ctrl .btn { width: 100%; background: var(--accent); color: #fff; }
+.rm-ctrl .btn.stop { background: var(--btn); color: var(--btnInk); }
+.rm-snd { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--soft); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; }
+.rm-snd svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rm-snd:not(.on) .w { opacity: .25; }
+.rm-snd.on { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.rm-snd.on .w { animation: wave 1.2s ease-in-out infinite; }
+@keyframes wave { 50% { opacity: .35; } }
+
+/* карточки кабинетов */
+.rm-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rm-card { position: relative; border-radius: 22px; padding: 6px 6px 10px; display: grid; gap: 2px; text-align: left; color: var(--ink); font: inherit; cursor: pointer; }
+.rm-card .rm-svg { position: static; width: 100%; height: auto; aspect-ratio: 360 / 230; border-radius: 16px; margin-bottom: 6px; }
+.rm-card b { padding: 0 6px; font-size: 15px; }
+.rm-card small { padding: 0 6px; font-size: 12px; color: var(--mute); }
+.rm-card.on { box-shadow: var(--glass-shadow), inset 0 0 0 2px var(--accent); }
+.rm-card.on small { color: var(--accent); font-weight: 700; }
+
+/* ---------- анимации сцены ---------- */
+.rm-svg .rain { animation: rmRain 1s linear infinite; }
+@keyframes rmRain { from { transform: translateY(-40px); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(130px); opacity: .6; } }
+.rm-svg .flick { animation: rmFlick 4s ease-in-out infinite; }
+@keyframes rmFlick { 0%, 100% { opacity: 1; } 40% { opacity: .82; } 60% { opacity: .95; } }
+.rm-svg .steam { stroke-dasharray: 30; animation: rmSteam 3s ease-in-out infinite; }
+@keyframes rmSteam { 0% { stroke-dashoffset: 30; opacity: 0; transform: translateY(2px); } 40% { opacity: .9; } 100% { stroke-dashoffset: 0; opacity: 0; transform: translateY(-8px); } }
+.rm-svg .bub { animation: rmBub 2.4s ease-in infinite; }
+@keyframes rmBub { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
+.rm-svg .tw { animation: rmTw 2.4s ease-in-out infinite alternate; }
+@keyframes rmTw { from { opacity: .3; } to { opacity: 1; } }
+.rm-svg .sway { transform-box: fill-box; transform-origin: 50% 0; animation: rmSway 5s ease-in-out infinite alternate; }
+@keyframes rmSway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+.rm-svg .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: rmFlame .25s ease-in-out infinite alternate; }
+@keyframes rmFlame { from { transform: scaleY(.88) scaleX(1.04); } to { transform: scaleY(1.08) scaleX(.96); } }
+.rm-svg .dust { animation: rmDust 8s linear infinite; }
+@keyframes rmDust { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translate(14px, -40px); opacity: 0; } }
+.rm-svg.mini * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .rm-svg * { animation: none !important; } }
+
+/* ---------- аватарки ---------- */
+.avas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ava-o { position: relative; aspect-ratio: 1; padding: 0; border-radius: 50%; overflow: hidden; border: 0; background: #2a0d14; cursor: pointer; box-shadow: 0 0 0 1.5px rgba(236, 106, 140, .35), 0 6px 16px rgba(0, 0, 0, .18); transition: transform .2s; }
+.ava-o img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ava-o:active { transform: scale(.94); }
+.ava-o.on { box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px var(--accent), 0 6px 18px rgba(0, 0, 0, .25); }
+.ava-o.on::after { content: "✓"; position: absolute; right: 6%; bottom: 6%; width: 26%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; }

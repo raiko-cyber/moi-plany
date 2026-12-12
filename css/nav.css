@@ -1,0 +1,54 @@
+/* nav.css — «жидкая» панель снизу: стеклянная полоса с выемкой и цветной шарик активной вкладки */
+
+.nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  padding: 0 max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  pointer-events: none;
+}
+.lq { position: relative; max-width: 560px; height: 62px; margin: 0 auto; pointer-events: auto; }
+
+/* мягкое свечение под панелью в цвет шарика */
+.lq-glow { position: absolute; left: -8%; right: -8%; top: -40px; bottom: -18px; pointer-events: none; }
+
+/* стеклянная полоса; форму с выемкой задаёт nav.js через clip-path */
+.lq-bar {
+  position: absolute; inset: 0;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+.lq-rim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.lq-rim path { fill: none; stroke: var(--glass-line); stroke-width: 1.4; }
+:root:not(.night) .lq-rim path { stroke: rgba(84, 56, 30, .14); }
+
+/* вкладки: неактивные — только иконка, активная — подпись в её цвете (иконка уехала в шарик) */
+.lq-tabs { position: absolute; inset: 0; display: flex; }
+.lq-t {
+  flex: 1; min-width: 0;
+  border: 0; background: none;
+  display: grid; justify-items: center; align-content: start; gap: 4px;
+  padding: 18px 0 0;
+  color: var(--mute);
+  font-size: 11px; font-weight: 700;
+  border-radius: 16px;
+}
+.lq-t svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .2s; }
+.lq-t span { white-space: nowrap; color: var(--tc); opacity: 0; transition: opacity .2s; }
+.lq-t.on svg { opacity: 0; }
+.lq-t.on span { opacity: 1; }
+:root:not(.night) .lq-t span { color: color-mix(in srgb, var(--tc) 78%, #000); }
+.lq.drag .lq-t span { opacity: 0; }
+.lq.drag .lq-t svg { opacity: 1; }
+
+/* шарик */
+.lq-bead {
+  position: absolute; left: 0; top: 0;
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  cursor: grab; touch-action: none;
+  transform-origin: 24px 24px;
+  will-change: transform;
+  box-shadow: 0 10px 22px rgba(28, 18, 10, .28), inset 0 2px 4px rgba(255, 255, 255, .5), inset 0 -5px 9px rgba(0, 0, 0, .16);
+}
+.lq.drag .lq-bead { cursor: grabbing; }
+.lq-bead svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
