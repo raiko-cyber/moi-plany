@@ -1,0 +1,45 @@
+/* desktop.css — раскладка для ноутбука и компьютера (экран от 960px): две колонки вместо одной.
+   На телефоне этот файл ничего не меняет. */
+
+@media (min-width: 960px) {
+  #app { max-width: 1140px; }
+
+  /* левая колонка — главное (календарь, сцена, бутылка, банка), правая — действия и списки */
+  #v-cal.on, #v-rooms.on, #v-water.on, #v-mood.on {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
+  }
+  #v-cal > *, #v-rooms > *, #v-water > *, #v-mood > * { grid-column: 2; }
+  #v-cal > .vhead, #v-rooms > .vhead, #v-water > .vhead, #v-mood > .vhead { grid-column: 1 / -1; }
+  #v-cal > .month, #v-rooms > .rm-stage, #v-water > .wcard, #v-mood > .mcard { grid-column: 1; margin-bottom: 0; }
+
+  /* последняя строка забирает лишнюю высоту, чтобы правая колонка не растягивалась */
+  #v-cal.on { grid-template-rows: auto auto auto auto 1fr; }
+  #v-cal > .month { grid-row: 2 / 6; }
+  #v-rooms.on { grid-template-rows: auto auto auto auto 1fr; }
+  #v-rooms > .rm-stage { grid-row: 2 / 6; }
+  #v-water.on { grid-template-rows: auto auto auto auto auto 1fr; }
+  #v-water > .wcard { grid-row: 2 / 7; }
+  #v-mood.on { grid-template-rows: auto auto 1fr; }
+  #v-mood > .mcard { grid-row: 2 / 4; }
+
+  #v-cal > .dayhead, #v-mood > h2 { margin-top: 4px; }
+  #v-rooms > .rm-ctrl { margin-top: 0; }
+  .day { aspect-ratio: auto; width: 54px; height: 54px; justify-self: center; }
+  .wcard { min-height: 400px; justify-content: center; }
+  .rm-card .rm-svg { aspect-ratio: 360 / 170; }
+
+  .avas { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+
+  /* окна — по центру экрана, а не снизу */
+  .sheet { align-items: center; }
+  .pane { border-radius: 30px; }
+}
+
+/* подсветка под мышкой — только там, где есть мышь */
+@media (hover: hover) and (pointer: fine) {
+  .day:not(.sel):hover { background: var(--soft); }
+  .btn:hover, .ghost:hover, .chip:hover, .pill:hover, .wb:hover, .rm-card:hover, .lq-t:hover { filter: brightness(1.06); }
+}
