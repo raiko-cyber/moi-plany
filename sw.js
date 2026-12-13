@@ -1,6 +1,6 @@
 // sw.js — быстрый запуск и офлайн: сначала сразу из кэша, а свежая версия тихо скачивается в фоне.
 // Если поменять номер в CACHE, открытое приложение само обновится до новой версии. На localhost всегда берётся свежий файл.
-const CACHE = 'moi-plany-v8-5';
+const CACHE = 'moi-plany-v8-6';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './css/base.css', './css/header.css', './css/home.css', './css/calendar.css', './css/water.css',
@@ -9,7 +9,7 @@ const FILES = [
   './js/calendar.js', './js/water.js', './js/mood.js', './js/timer.js', './js/stats.js', './js/streak.js', './js/level.js', './js/home.js', './js/profile.js', './js/nav.js', './js/app.js',
   './img/forest.jpg', './img/mountains.jpg', './img/aurora.jpg',
   './img/ava/1.jpg', './img/ava/2.jpg', './img/ava/3.jpg', './img/ava/4.jpg', './img/ava/5.jpg', './img/ava/6.jpg', './img/ava/7.jpg', './img/ava/8.jpg', './img/ava/9.jpg', './img/ava/10.jpg', './img/ava/11.jpg', './img/ava/12.jpg', './img/ava/13.jpg', './img/ava/14.jpg', './img/ava/15.jpg', './img/ava/16.jpg',
-  './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'
+  './icons/flame-180.png', './icons/flame-192.png', './icons/flame-512.png', './icons/badge-96.png'
 ];
 
 const LOCAL = ['localhost', '127.0.0.1'].includes(self.location.hostname);
@@ -54,7 +54,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data.json(); } catch (err) {}
   e.waitUntil(self.registration.showNotification(d.title || 'Мои планы', {
-    body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', lang: 'ru',
+    body: d.body || '', icon: 'icons/flame-192.png', badge: 'icons/badge-96.png', lang: 'ru',
     tag: d.kind === 'task' ? 'task-' + d.title : d.kind || 'mp', renotify: true, data: { go: VIEW[d.kind] || 'home' }
   }));
 });
