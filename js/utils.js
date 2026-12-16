@@ -61,6 +61,7 @@ window.U = (() => {
 
   // скачать файл (работает в обычном браузере; внутри Claude скачивание недоступно)
   function download(name, text, type) {
+    if (window.AndroidApp) { window.AndroidApp.saveFile(name, type || 'text/plain', String(text)); return; }  // приложение для Android
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type }));
     a.download = name;

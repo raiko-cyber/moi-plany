@@ -1,6 +1,6 @@
 // sw.js — быстрый запуск и офлайн: сначала сразу из кэша, а свежая версия тихо скачивается в фоне.
 // Если поменять номер в CACHE, открытое приложение само обновится до новой версии. На localhost всегда берётся свежий файл.
-const CACHE = 'moi-plany-v8-6';
+const CACHE = 'moi-plany-v8-7';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './css/base.css', './css/header.css', './css/home.css', './css/calendar.css', './css/water.css',

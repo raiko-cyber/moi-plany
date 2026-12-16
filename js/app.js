@@ -59,7 +59,7 @@ window.App = (() => {
     });
 
     // офлайн-режим для версии на GitHub Pages
-    if ('serviceWorker' in navigator && !Store.inClaude() && location.protocol.startsWith('http')) {
+    if ('serviceWorker' in navigator && !Store.inClaude() && !window.AndroidApp && location.protocol.startsWith('http')) {
       const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {});
       // вышла новая версия — обновляемся сами (если не открыто окно с формой)
       let had = !!navigator.serviceWorker.controller;

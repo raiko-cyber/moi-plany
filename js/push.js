@@ -13,12 +13,14 @@ window.Push = (() => {
     mood: { on: true, t: '21:00' },
     tasks: { on: true, t: '09:00' }
   };
+  // в приложении для Android напоминания ставит сам телефон (без интернета и сервера)
+  const NATIVE = window.AndroidApp || null;
   const conf = () => { const s = Store.get('remind', {}), o = { on: !!s.on, hide: !!s.hide }; for (const k of ['water', 'study', 'sport', 'mood', 'tasks']) o[k] = { ...DEF[k], ...(s[k] || {}) }; return o; };
-  const isOn = () => conf().on && 'Notification' in window && Notification.permission === 'granted';
+  const isOn = () => conf().on && (NATIVE ? NATIVE.notifyState() === 'granted' : 'Notification' in window && Notification.permission === 'granted');
 
   const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const installed = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-  const can = () => Cloud.ok() && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const can = () => !!NATIVE || Cloud.ok() && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
   // что и когда напоминать
   function items() {
@@ -73,6 +75,7 @@ window.Push = (() => {
   // строго по очереди: два одновременных вызова создали бы две подписки и двойные уведомления
   const send = () => { const r = line.then(push); line = r.catch(() => {}); return r; };
   async function push() {
+    if (NATIVE) { NATIVE.schedule(JSON.stringify({ items: items(), done: done(), day: U.today() })); return null; }
     const s = await subscription(true);
     const p = {
       p_endpoint: s.endpoint, p_p256dh: b64(s.getKey('p256dh')), p_auth: b64(s.getKey('auth')),
@@ -92,13 +95,15 @@ window.Push = (() => {
   async function enable() {
     // если браузер спрятал вопрос в адресную строку — подскажем, где его искать
     const tip = setTimeout(() => U.toast('Нажми «Разрешить» — вопрос вверху экрана или значок у адреса сайта'), 2500);
-    const perm = await Notification.requestPermission();
+    const perm = NATIVE ? await new Promise(res => { window.__mpNotify = res; NATIVE.requestNotify(); }) : await Notification.requestPermission();
     clearTimeout(tip);
     if (perm !== 'granted') throw new Error('denied');
+    if (NATIVE && !NATIVE.canExact()) NATIVE.askExact();   // чтобы напоминания приходили минута в минуту
     Store.set('remind', { ...conf(), on: true });
     try { await send(); } catch (e) { Store.set('remind', { ...conf(), on: false }); throw e; }
   }
   async function test() {
+    if (NATIVE) { NATIVE.test(); return 'ok'; }
     const s = await send();
     return Cloud.rpc('mp_push_test', { p_endpoint: s.endpoint, p_auth: b64(s.getKey('auth')) });
   }
@@ -107,6 +112,7 @@ window.Push = (() => {
     clearTimeout(timer);
     await line;
     last = '';
+    if (NATIVE) { NATIVE.cancelAll(); return; }
     const s = await subscription(false);
     if (!s) return;
     const auth = b64(s.getKey('auth')), endpoint = s.endpoint;
@@ -118,7 +124,9 @@ window.Push = (() => {
     const c = conf();
     const head = '<h3>Напоминания</h3>', foot = '<div class="acts"><button type="button" class="ghost" id="rmX">Закрыть</button></div>';
     let msg = '';
-    if (iOS && !installed()) msg = '<p>На iPhone уведомления приходят, только если приложение стоит на экране «Домой»:</p><ol class="rm-steps"><li>Открой этот сайт в Safari</li><li>Нажми «Поделиться» (квадрат со стрелкой)</li><li>Выбери «На экран Домой»</li><li>Открой «Планы» с экрана и нажми на колокольчик</li></ol>';
+    if (NATIVE && NATIVE.notifyState() === 'denied') msg = '<p>Уведомления запрещены. Открой Настройки → Приложения → «Мои планы» → Уведомления и включи их.</p>';
+    else if (NATIVE) msg = '';
+    else if (iOS && !installed()) msg = '<p>На iPhone уведомления приходят, только если приложение стоит на экране «Домой»:</p><ol class="rm-steps"><li>Открой этот сайт в Safari</li><li>Нажми «Поделиться» (квадрат со стрелкой)</li><li>Выбери «На экран Домой»</li><li>Открой «Планы» с экрана и нажми на колокольчик</li></ol>';
     else if (!can()) msg = '<p>Этот браузер не умеет присылать уведомления. Открой сайт в Chrome или Safari.</p>';
     else if (Notification.permission === 'denied') msg = '<p>Уведомления запрещены. Разреши их для этого сайта в настройках телефона или браузера и открой это окно снова.</p>';
     if (msg) { U.openSheet(head + msg + foot); $('rmX').addEventListener('click', U.closeSheet); return; }
@@ -187,7 +195,7 @@ window.Push = (() => {
     soon();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) soon(); });
     // нажали на уведомление, а приложение уже открыто
-    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.go) App.go(e.data.go); });
+    if ('serviceWorker' in navigator && !NATIVE) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.go) App.go(e.data.go); });
   }
 
   return { init, render, open, isOn, items, done };
